@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!-- <script src="./script.js"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.1/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body class="bg-gray-200">
+    <div class="mx-auto text-center">
+      <h3 class="d-flex justify-content-center md:text-lg font-semibold m-7">
+        CONTACTS
+      </h3>
+    </div>
+    <button
+      data-modal-target="crud-modal"
+      data-modal-toggle="crud-modal"
+      class="block fixed right-40 text-white bg-gray-700 hover:bg-gray-800 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-4xl px-5 py-2.5 text-center dark:bg-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-800"
+      type="button"
+    >
+      +
+    </button>
+    <div
+      id="crud-modal"
+      tabindex="-1"
+      aria-hidden="true"
+      class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
+    >
+      <div class="relative p-4 w-full max-w-md max-h-full">
+        <!-- Modal content -->
+        <div class="relative bg-white rounded-lg shadow-sm dark:bg-gray-700">
+          <!-- Modal header -->
+          <div
+            class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600 border-gray-200"
+          >
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+              Create New Contact
+            </h3>
+            <button
+              type="button"
+              class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
+              data-modal-toggle="crud-modal"
+            >
+              <svg
+                class="w-3 h-3"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 14 14"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
+                />
+              </svg>
+              <span class="sr-only">Close modal</span>
+            </button>
+          </div>
+          <!-- Modal body -->
+          <form class="p-4 md:p-5">
+            <div class="grid gap-4 mb-4 grid-cols-2">
+              <div class="col-span-2">
+                <label
+                  for="name"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >Name</label
+                >
+                <input
+                  type="text"
+                  name="name"
+                  id="name"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                  placeholder="Name"
+                  required
+                />
+              </div>
+              <div class="col-span-2 ">
+                <label
+                  for="number"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >Number</label
+                >
+                <input
+                  type="number"
+                  name="number"
+                  id="phone"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                  placeholder="Number"
+                  required
+                />
+              </div>
+            </div>
+            <button
+              onclick="addTask()"
+              type="button"
+              class="text-white btn inline-flex items-center bg-gray-700 hover:bg-gray-800 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-800"
+            >
+              <svg
+                class="me-1 -ms-1 w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+              Add
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <dl
+      id="contactlist"
+      class="max-w-md mx-auto mt-10 divide-y divide-gray-900"
+    ></dl>
+    <div
+      id="crud-modal-edit"
+      tabindex="-1"
+      aria-hidden="true"
+      class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
+    >
+      <div class="relative p-4 w-full max-w-md max-h-full">
+        <!-- Modal content -->
+        <div class="relative bg-white rounded-lg shadow-sm dark:bg-gray-700">
+          <!-- Modal header -->
+          <div
+            class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600 border-gray-200"
+          >
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+              Edit Contact
+            </h3>
+            <button
+              type="button"
+              class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
+              data-modal-toggle="crud-modal-edit"
+            >
+              <svg
+                class="w-3 h-3"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 14 14"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
+                />
+              </svg>
+              <span class="sr-only">Close modal</span>
+            </button>
+          </div>
+          <!-- Modal body -->
+          <form class="p-4 md:p-5">
+            <div class="grid gap-4 mb-4 grid-cols-2">
+              <div class="col-span-2">
+                <label
+                  for="name"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >Name</label
+                >
+                <input
+                  type="text"
+                  name="name"
+                  id="editname"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                  placeholder="Name"
+                  required=""
+                />
+              </div>
+              <div class="col-span-2 ">
+                <label
+                  for="number"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >Number</label
+                >
+                <input
+                  type="number"
+                  name="number"
+                  id="editphone"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                  placeholder="Number"
+                  required=""
+                />
+              </div>
+            </div>
+            <button
+              onclick="updateTask()"
+              type="button"
+              class="text-white inline-flex items-center bg-gray-700 hover:bg-gray-800 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-800"
+            >
+              <svg
+                class="me-1 -ms-1 w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+              Edit
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function addTask(params) {
+        cname = document.getElementById("name").value;
+        cphone = document.getElementById("phone").value;
+
+        console.log(cname, cphone);
+
+        document.getElementById("contactlist").innerHTML += `
+  <span >
+    <div class="grid grid-cols-6 gap-4">
+      <div class="col-start-1 col-end-7 ...">
+        <dt class="mb-1 text-gray-500 md:text-lg dark:text-gray-400">${cname}</dt>
+        <dd class="text-lg font-semibold" id>${cphone}</dd>
+      </div>
+    <div class="col-start-5 col-end-3 ...">        
+      <button type="button" onclick="editTask(this)" class="block text-white bg-gray-700 hover:bg-gray-800 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-800" type="button">
+  edit
+</button>
+    </div>
+    <div class="col-span-2 col-end-7 ...">        
+      
+      <button type="button" class="block text-white bg-gray-700 hover:bg-gray-800 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-800" onclick="dltTask(this)">delete</button>
+    </div>
+  </span>
+    `;
+      }
+      let editingLi = null;
+      function editTask(btn) {
+        let li = btn.closest("span");
+        let nameEl = li.querySelector("dt");
+        let phoneEl = li.querySelector("dd");
+
+        let cname = nameEl.textContent;
+        let cphone = phoneEl.textContent;
+        console.log("name:", cname, "phone", cphone);
+        document.getElementById("editname").value = cname;
+        document.getElementById("editphone").value = cphone;
+        editingLi = li;
+        const modal = new Modal(document.getElementById("crud-modal-edit"));
+        modal.show();
+        //       <button class="block text-white bg-gray-700 hover:bg-gray-800 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center " >
+        //   Toggle modal
+        // </button>
+        // newText = prompt("Enter task", currentText);
+        // if (newText) {
+        //   li.childNodes[2].textContent = newText;
+        // }
+      }
+      function updateTask() {
+        if (!editingLi) return;
+
+        let cname = document.getElementById("editname").value;
+        let cphone = document.getElementById("editphone").value;
+
+        editingLi.querySelector("dt").textContent = cname;
+        editingLi.querySelector("dd").textContent = cphone;
+
+        // Close modal
+        const modalEl = document.getElementById("crud-modal-edit");
+        const modal = new Modal(modalEl);
+        modal.hide();
+
+        editingLi = null;
+      }
+      function dltTask(btn) {
+        console.log(btn);
+        console.log(btn.closest("span"));
+        let li = btn.closest("span");
+        li.remove();
+      }
+    </script>
+  </body>
+</html>
